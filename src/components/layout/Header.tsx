@@ -16,11 +16,7 @@ const linkClass = (active: boolean) =>
 const btnLink =
   "inline-flex h-9 items-center justify-center rounded-xl px-3 text-sm font-medium transition-[transform,background-color] duration-150 ease-[cubic-bezier(0.2,0,0,1)] active:scale-[0.96]";
 
-/**
- * Auth UI must wait until after mount.
- * Interview tip: server HTML can't read localStorage, so we render a stable
- * placeholder first, then swap in login/user on the client — avoids hydration mismatch.
- */
+/** Auth controls render after mount so SSR HTML matches the first client paint. */
 export function Header() {
   const pathname = usePathname();
   const { user, ready, logout } = useAuth();

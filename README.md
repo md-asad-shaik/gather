@@ -1,46 +1,62 @@
 # Gather
 
-Event booking platform — **client-side** portfolio app.
+Event booking web app built with **Next.js**, **TypeScript**, and **Tailwind CSS**.
 
-Browse events, book tickets, host gatherings.  
-No database — mock data in code, auth + bookings in `localStorage`.
+Browse and search events, sign up and book tickets, or host events as an organizer and see who booked.
+
+**This is a frontend prototype.** There is **no database and no backend API**. Event data lives in TypeScript files. Login sessions and bookings are stored in the browser with `localStorage`.
 
 ## Live demo
 
-_Deploy to Vercel when ready — `npm run build` then connect the repo._
+**https://gather-rho-silk.vercel.app/**
 
 ## Features
 
-- Landing page with hero, featured events, categories, how-it-works
-- `/events` grid with search, filters (category, city, date, free/paid), sort, pagination (URL query params)
-- Event detail with seats left + book CTA
-- Login / signup with roles: **USER** and **ORGANIZER**
-- My bookings (upcoming / past) + cancel
-- Organizer dashboard: create/edit events, banner upload preview, attendees table, CSV export
-- Booking rules: no past events, no double book, no overbook
-- Vitest coverage for booking rules
+- Landing page — hero, featured events, categories, how-it-works
+- Event catalog — search, filters (category, city, date, free/paid), sort, pagination (filters stay in the URL)
+- Event detail — banner, venue, seats left, book CTA, SEO metadata
+- Auth — email/password login & signup with roles: `USER` and `ORGANIZER`
+- My bookings — upcoming / past, cancel booking
+- Organizer dashboard — create/edit events, banner image upload with preview, attendees table, CSV export
+- Booking rules — no past events, no double booking, no overbooking (covered by Vitest)
 
 ## Tech stack
 
 | Layer | Choice |
 | --- | --- |
-| Framework | Next.js App Router + TypeScript |
+| Framework | Next.js (App Router) + TypeScript |
 | Styling | Tailwind CSS |
-| Data | `src/data/*` mock arrays |
-| Auth / bookings | `localStorage` |
+| Data | Mock data in `src/data/` |
+| Session & bookings | Browser `localStorage` |
 | Forms | react-hook-form + zod |
 | Tests | Vitest |
+| Hosting | Vercel |
 
-## Demo logins
+## Demo accounts
+
+Use these on the live site or locally:
 
 | Role | Email | Password |
 | --- | --- | --- |
 | Organizer | `organizer@gather.test` | `Password123!` |
 | User | `user@gather.test` | `Password123!` |
 
+## Screenshots
+
+Open the live app for the latest UI:
+
+| Screen | Link |
+| --- | --- |
+| Landing | [gather-rho-silk.vercel.app](https://gather-rho-silk.vercel.app/) |
+| Events | [ /events ](https://gather-rho-silk.vercel.app/events) |
+| Login | [ /login ](https://gather-rho-silk.vercel.app/login) |
+| Dashboard (organizer) | [ /dashboard ](https://gather-rho-silk.vercel.app/dashboard) |
+
 ## Run locally
 
 ```bash
+git clone https://github.com/md-asad-shaik/gather.git
+cd gather
 npm install
 npm run dev
 ```
@@ -52,28 +68,28 @@ npm test        # booking rule tests
 npm run build   # production build
 ```
 
-## Project structure (interview map)
+## Project structure
 
 ```
-src/data/          → mock events, categories, demo users
-src/lib/auth.ts    → login / logout / session
-src/lib/bookings.ts + booking-rules.ts → book / cancel + testable rules
-src/lib/events-store.ts → seed events + organizer CRUD in localStorage
-src/components/ui/ → Button, Input, Select, Modal, Badge, Pagination, DataTable, ImageUpload
-src/app/           → routes (landing, events, auth, bookings, dashboard)
+src/data/                 Sample events, categories, demo users
+src/lib/auth.ts           Login / logout / session
+src/lib/bookings.ts       Book / cancel
+src/lib/booking-rules.ts  Pure booking rules (unit-tested)
+src/lib/events-store.ts   Sample events + organizer create/edit
+src/lib/filter-events.ts  Search, filter, sort, pagination
+src/components/ui/        Reusable UI (Button, Input, DataTable, …)
+src/app/                  App Router pages
 ```
 
-## Data model (conceptual)
+## Data model (in-memory / localStorage)
 
 ```
 User (role: USER | ORGANIZER)
-  └── creates Event(s)          [organizer]
-  └── has Booking(s)            [attendee]
+  ├── creates Event(s)     [organizer]
+  └── has Booking(s)       [attendee]
 
 Event → Category
-Booking → User + Event (one confirmed booking per pair)
+Booking → User + Event (one confirmed booking per user per event)
 ```
 
-## Screenshots
-
-Add screenshots here after deploy (landing, events, dashboard).
+Seats left = capacity − confirmed bookings.

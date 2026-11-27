@@ -1,7 +1,4 @@
-/**
- * Shared TypeScript types for Gather.
- * Interview tip: types describe the "shape" of data — no database needed.
- */
+/** Shared TypeScript types for Gather. */
 
 export type Role = "USER" | "ORGANIZER";
 
@@ -34,7 +31,7 @@ export type DemoUser = {
   id: string;
   name: string;
   email: string;
-  password: string; // plain text OK for demo-only portfolio
+  password: string;
   role: Role;
 };
 

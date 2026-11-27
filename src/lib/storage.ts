@@ -1,7 +1,6 @@
 /**
  * Tiny localStorage helpers.
- * Interview tip: the browser only stores strings, so we JSON.stringify / parse.
- * We guard with `typeof window` so this never crashes during SSR.
+ * Values are JSON-encoded. Guarded with `typeof window` for SSR safety.
  */
 
 export function readJson<T>(key: string, fallback: T): T {

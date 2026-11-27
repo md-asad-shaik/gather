@@ -37,6 +37,10 @@ yarn-error.log*
 # Keep local interview notes off GitHub
 INTERVIEW_GUIDE.md
 
+# Next.js may regenerate this; do not commit agent rule files
+AGENTS.md
+CLAUDE.md
+
 # vercel
 .vercel
 

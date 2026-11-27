@@ -1,7 +1,4 @@
-/**
- * Client-side auth via localStorage.
- * Interview: login checks users in memory/localStorage, then saves session (no password).
- */
+/** Client-side auth: check users, save session in localStorage (no password stored). */
 
 import { findUser, signupUser } from "@/lib/users-store";
 import { readJson, removeKey, writeJson } from "@/lib/storage";

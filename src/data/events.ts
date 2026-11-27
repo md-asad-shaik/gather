@@ -8,11 +8,7 @@ function daysFromNow(days: number, hour = 18) {
   return d.toISOString();
 }
 
-/**
- * 20 sample events — mock "database".
- * Interview tip: in a real app this would come from an API / Postgres.
- * For a fresher portfolio, a typed array is enough and easy to explain.
- */
+/** Sample events used by the app (no external data source). */
 export const events: Event[] = [
   {
     id: "evt-01",

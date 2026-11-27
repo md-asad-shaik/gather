@@ -5,10 +5,7 @@ import Image from "next/image";
 import { useRef } from "react";
 import { Button } from "./Button";
 
-/**
- * Client-only banner upload — reads file as data URL (no Cloudinary).
- * Interview: FileReader turns the image into a string we can store in localStorage.
- */
+/** Banner upload — FileReader stores a data URL for preview / local persistence. */
 export function ImageUpload({
   value,
   onChange,

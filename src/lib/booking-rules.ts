@@ -1,7 +1,4 @@
-/**
- * Pure booking rules — easy to unit test (no localStorage).
- * Interview tip: separate "rules" from "storage" so logic is testable.
- */
+/** Pure booking rules — kept separate from storage so they are easy to unit test. */
 
 import type { Booking, Event } from "@/types";
 
