@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     template: "%s · Gather",
   },
   description:
-    "Browse events, book tickets, and manage gatherings. A client-side event booking portfolio app.",
+    "Browse events, book tickets, and manage gatherings with Gather.",
   openGraph: {
     title: "Gather",
     description: "Find the night. Book the seat.",

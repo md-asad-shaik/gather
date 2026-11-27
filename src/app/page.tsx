@@ -150,8 +150,7 @@ export default function HomePage() {
               Ready when you are
             </h2>
             <p className="mt-2 text-white/80">
-              {events.length} events live in the demo — try booking as a guest
-              user.
+              {events.length} events live now — find one and book a seat.
             </p>
           </div>
           <Link href="/events">

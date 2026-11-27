@@ -36,7 +36,7 @@ export default function SignupPage() {
         Create account
       </h1>
       <p className="mt-2 text-sm text-muted">
-        Accounts are stored in your browser for this demo.
+        Create an account to book tickets or host events.
       </p>
       <form onSubmit={onSubmit} className="mt-8 space-y-4">
         <Input label="Name" name="name" required autoComplete="name" />
